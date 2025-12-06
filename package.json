@@ -1,0 +1,30 @@
+{
+  "name": "curso",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "nodemon server.js --ignore public --ignore frontend",
+    "dev": "webpack -w",
+    "build": "webpack --mode development"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "core-js": "^3.47.0",
+    "ejs": "^3.1.10",
+    "express": "^5.2.1",
+    "regenerator-runtime": "^0.14.1"
+  },
+  "devDependencies": {
+    "@babel/cli": "^7.26.0",
+    "@babel/core": "^7.26.0",
+    "@babel/preset-env": "^7.27.2",
+    "babel-loader": "^9.1.4",
+    "nodemon": "^3.1.11",
+    "webpack": "^5.88.2",
+    "webpack-cli": "^5.1.4"
+  }
+}

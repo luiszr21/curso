@@ -1,0 +1,72 @@
+<%- include('includes/head') %>
+<%- include('includes/nav') %>
+
+<div class="container">
+  <div class="row">
+    <div class="col-lg-2"></div>
+
+    <div class="col-lg-8 my-3">
+      <h1 class="text-center">Login & Cadastro</h1>
+      <p class="text-center lead">Faça login ou crie sua conta</p>
+
+      <%- include('includes/messages'); %>
+
+      <div class="row">
+
+        <div class="col-lg my-5">
+          <h4>📝 Criar Nova Conta</h4>
+          <p>Não possui conta? Preencha o formulário abaixo para se cadastrar:</p>
+
+          <form class="form-cadastro" action="/login/register" method="POST">
+            <input type="hidden" name="_csrf" value=<%= csrfToken %>>
+            
+            <div class="form-group">
+              <label for="email-cadastro">Email <span class="text-danger">*</span></label>
+              <input id="email-cadastro" type="email" class="form-control" name="email" required placeholder="seu@email.com">
+              <small class="form-text text-muted">Será usado para fazer login</small>
+            </div>
+
+            <div class="form-group">
+              <label for="password-cadastro">Senha <span class="text-danger">*</span></label>
+              <input id="password-cadastro" type="password" class="form-control" name="password" required placeholder="Mínimo 6 caracteres">
+              <small class="form-text text-muted">Use uma senha forte (números, letras, símbolos)</small>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Criar Minha Conta</button>
+          </form>
+
+        </div>
+
+        <div class="col-lg my-5">
+          <h4>🔐 Fazer Login</h4>
+
+          <p>Já tem uma conta? Faça login com seus dados:</p>
+
+          <form class="form-login" action="/login/login" method="POST">
+            <input type="hidden" name="_csrf" value=<%= csrfToken %>>
+            
+            <div class="form-group">
+              <label for="email-login">Email <span class="text-danger">*</span></label>
+              <input id="email-login" type="email" class="form-control" name="email" required placeholder="seu@email.com">
+            </div>
+
+            <div class="form-group">
+              <label for="password-login">Senha <span class="text-danger">*</span></label>
+              <input id="password-login" type="password" class="form-control" name="password" required placeholder="Sua senha">
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Entrar</button>
+          </form>
+
+          
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="col-lg-2"></div>
+  </div>
+</div>
+
+<%- include('includes/footer') %>

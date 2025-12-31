@@ -1,10 +1,16 @@
-exports.paginaInicial = (req, res,next) => {
-     res.render('index'
-   );
-   console.log(`'paginaInicial'olha o que tem na sessão: ${req.session.nome} ${req.session.sobrenome}`);
-   next();
-}
+const Contato = require('../models/ContatoModel');
 
-exports.trataPost = (req, res) => {
-    res.send('Nova rota de POST');
-}
+exports.index = async (req, res) => {
+  try {
+    if (!req.session.user) {
+      return res.render('index', { contatos: [] });
+    }
+
+    const contatos = await Contato.buscaContatos(req.session.user._id);
+
+    return res.render('index', { contatos });
+  } catch (e) {
+    console.log(e);
+    return res.render('404');
+  }
+};

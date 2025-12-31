@@ -1,19 +1,65 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>tests</title>
-</head>
-<body>
-    <section class=""container>
-        <h1>lore ipsum dolor sit amet</h1>
-        <form action="/" method="POST">
-            <label>CLiente</label>
-            <input type="text" name="cliente">
-            <button type="submit">Enviar</button>
-    </section>
-    <script src=".assets/js/bundle.js"></script>
-</body>
+<%- include('includes/head') %>
+<%- include('includes/nav') %>
 
-</html>
+<div class="container">
+  <div class="row">
+    <div class="col-lg-2"></div>
+
+    <div class="col-lg-8 my-3">
+      <h1 class="text-center">Agenda de Contatos</h1>
+      <p class="text-center lead">Gereneie seus contatos pessoais</p>
+
+      <%- include('includes/messages') %>
+
+      <% if(contatos.length > 0) { %>
+      <div class="responsive-table">
+        <table class="table table-hover">
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th>Sobrenome</th>
+              <th>Telefone</th>
+              <th>Email</th>
+              <th colspan="2" class="text-center">Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% contatos.forEach(contato => { %>
+            <tr>
+              <td><strong><%= contato.nome %></strong></td>
+              <td><%= contato.sobrenome %></td>
+              <td>
+                <% if(contato.telefone) { %>
+                  <a href="tel:<%= contato.telefone %>"><%= contato.telefone %></a>
+                <% } else { %>
+                  <span class="text-muted">-</span>
+                <% } %>
+              </td>
+              <td>
+                <% if(contato.email) { %>
+                  <a href="mailto:<%= contato.email %>"><%= contato.email %></a>
+                <% } else { %>
+                  <span class="text-muted">-</span>
+                <% } %>
+              </td>
+              <td class="text-center"><a href="/contato/index/<%= contato._id %>" class="btn btn-sm btn-primary">Editar</a></td>
+              <td class="text-center"><a class="btn btn-sm btn-danger" href="/contato/delete/<%= contato._id %>">Excluir</a></td>
+            </tr>
+            <% }); %>
+          </tbody>
+        </table>
+      </div>
+      <% } else { %>
+        <div class="empty-state">
+          <p class="text-center"><em>Não existem contatos na sua agenda.</em></p>
+          <p class="text-center"><a href="/contato/index" class="btn btn-primary">+ Adicionar Contato</a></p>
+        </div>
+      <% } %>
+
+    </div>
+    
+    <div class="col-lg-2"></div>
+  </div>
+</div>
+
+<%- include('includes/footer') %>
